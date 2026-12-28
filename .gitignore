@@ -1,0 +1,13 @@
+node_modules/
+saida/
+build/diag/
+*.copia
+*copia-*
+__pycache__/
+# baixados por ferramentas/resolver_mods.py
+pack/mods/
+pack/resourcepacks/
+pack/shaderpacks/
+mod-*/classes/
+# tem a senha da rede: nunca suba
+pack/rede.json

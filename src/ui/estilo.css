@@ -1,0 +1,62 @@
+@font-face{font-family:Grenze;src:url(fontes/grenze-gotisch-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Alegreya;src:url(fontes/alegreya-sans-latin-500-normal.woff2);font-weight:400}
+@font-face{font-family:Alegreya;src:url(fontes/alegreya-sans-latin-800-normal.woff2);font-weight:800}
+:root{--noite:#14222b;--ardosia:#1f333d;--nevoa:#a9bcbc;--osso:#f3e6c8;--ouro:#e9b44c;--brasa:#d9512c;--musgo:#8fbf6a}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden}
+body{font:400 17px/1.45 Alegreya,sans-serif;color:var(--osso);background:var(--noite);user-select:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+#cena{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;image-rendering:pixelated}
+header{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:stretch;height:52px;-webkit-app-region:drag}
+header button{-webkit-app-region:no-drag;height:100%}
+nav{display:flex;padding-left:26px}
+nav button{padding:0 16px;font-weight:800;color:var(--osso);text-shadow:0 1px 0 var(--noite);border-bottom:4px solid transparent}
+nav button:hover{border-color:#e9b44c66}
+nav button[aria-current]{color:var(--ouro);border-color:var(--ouro)}
+.janela button{width:50px;font-size:22px}.janela button:hover{background:#0005}#fechar:hover{background:var(--brasa)}
+.aba{position:absolute;z-index:1;inset:52px 0 0}
+#inicio{display:flex;flex-direction:column;justify-content:space-between;padding:22px 42px 40px}
+.servidor{align-self:flex-end;text-align:right;text-shadow:0 1px 3px var(--noite)}
+#srv-estado{font-size:20px;font-weight:800}
+#srv-estado i,#vpn i{display:inline-block;width:12px;height:12px;margin-right:9px;background:var(--nevoa)}
+#srv-estado.on i,#vpn.on i{background:var(--musgo)}#srv-estado.off i,#vpn.off i{background:var(--brasa)}
+#srv-nomes{list-style:none;padding:0}
+#vpn{margin-top:8px;max-width:46ch;margin-left:auto}#conectar{margin-top:8px}
+h1,h2{font-family:Grenze,serif;font-weight:600;line-height:.9}
+h1{font-size:104px;letter-spacing:-.01em;text-shadow:0 5px 0 var(--noite);margin-bottom:24px}
+h2{font-size:52px;margin-bottom:20px}h3{font-size:19px;margin:30px 0 4px}
+.acoes{display:flex;gap:14px;align-items:center}
+/* botao em degraus de pixel, como a borda dos botoes do jogo */
+#jogar{font:600 44px/1 Grenze;padding:14px 58px 18px;color:var(--noite);background:var(--ouro);box-shadow:inset 0 -7px 0 #b97a22,inset 0 4px 0 #ffd98a;clip-path:polygon(0 6px,6px 6px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px))}
+#jogar:hover{background:#f7c765}#jogar:active{box-shadow:inset 0 5px 0 #b97a22;padding:18px 58px 14px}
+#jogar:focus-visible{outline:0;background:var(--osso)}
+button:disabled{cursor:default;opacity:.65}
+.quieto,.forte,#achar-tl{padding:10px 20px;font-weight:800;background:#14222bcc}
+.quieto:hover,#achar-tl:hover{background:var(--noite)}
+.forte{background:var(--ouro);color:var(--noite)}.forte:hover{background:#f7c765}
+#andamento{margin-top:18px;max-width:430px}.barra{height:12px;background:var(--noite);padding:3px}.barra b{display:block;height:100%;width:0;background:var(--brasa)}
+#recado{min-height:52px;max-width:64ch;margin-top:12px;font-size:18px;text-shadow:0 1px 2px var(--noite),0 0 8px var(--noite)}
+.painel{left:auto;width:min(720px,74%);padding:30px 40px;overflow-y:auto;background:var(--noite);scrollbar-color:var(--ardosia) transparent}
+#achar-tl,.painel .quieto{background:var(--ardosia)}
+.nota,small{color:var(--nevoa)}
+.nota{margin-bottom:18px;overflow-wrap:anywhere}
+article{margin-bottom:28px;max-width:62ch}article h3{margin:0;font-size:22px}article time{color:var(--nevoa)}article p{margin-top:6px}
+#lista-mods h3{color:var(--ouro);margin:22px 0 6px}
+#lista-mods dl{display:grid;grid-template-columns:210px 1fr;gap:5px 18px}#lista-mods dt{font-weight:800}#lista-mods dd{color:var(--nevoa)}
+.vestiario{display:flex;gap:34px;align-items:center;margin-bottom:28px}
+figure{text-align:center}#boneco{width:128px;height:256px;image-rendering:pixelated}figcaption{font-weight:800;margin-top:6px}
+ol{padding-left:22px;margin-bottom:18px}
+.vestiario .nota{margin-top:14px}
+#skin-recado,#ajuste-recado{margin-top:10px;min-height:24px}
+#lista-skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+#lista-skins button{padding:12px 8px;background:var(--ardosia);font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:3px solid transparent}
+#lista-skins button:hover:enabled{border-color:var(--nevoa)}#lista-skins button.uso{border-color:var(--ouro)}
+#lista-skins canvas{display:block;margin:0 auto 8px;width:64px;height:128px;image-rendering:pixelated}
+form{display:grid;gap:18px;justify-items:start}label{font-weight:800;width:100%;max-width:430px}label small{display:block;font-weight:400;font-size:16px}
+input{width:100%;margin-top:6px;padding:10px 12px;background:var(--ardosia);border:2px solid #4a6670;user-select:text}input::placeholder{color:#8ba1a3}
+.marca{display:flex;align-items:center;gap:10px;margin:6px 0}.marca input{width:20px;height:20px;margin:0;accent-color:var(--ouro)}
+dialog{margin:auto;max-width:500px;padding:32px;border:0;background:var(--ardosia);color:var(--osso)}dialog::backdrop{background:#0b141acc}dialog p{margin-bottom:22px;white-space:pre-line}
+@media (max-width:1000px){h1{font-size:84px}}

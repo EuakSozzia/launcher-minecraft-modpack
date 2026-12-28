@@ -1,0 +1,17 @@
+{
+ "nome": "Meu Servidor",
+ "perfil": "MeuModpack",
+ "arquivoSkin": "",
+ "modsProprios": {},
+ "grupos": {
+  "Dia a dia": {
+   "simple-voice-chat": "Voz por proximidade (tecla V)",
+   "xaeros-minimap": "Minimapa",
+   "jei": "Receitas de todos os itens",
+   "jade": "Mostra o que você está olhando"
+  },
+  "Visual": {
+   "makeup-ultra-fast-shaders": "Luz, sombra e água bonitas e leves (liga e desliga no F8)"
+  }
+ }
+}

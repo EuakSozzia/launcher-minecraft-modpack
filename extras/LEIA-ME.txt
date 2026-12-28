@@ -1,0 +1,5 @@
+Opcional: salve aqui o instalador do Radmin VPN com o nome Radmin_VPN.exe.
+Baixe em https://www.radmin-vpn.com/
+
+Com ele nesta pasta, o seu instalador tambem instala o Radmin VPN.
+Ele nao vem neste projeto porque pertence a outra empresa.

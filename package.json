@@ -1,0 +1,58 @@
+{
+  "name": "launcher-modpack",
+  "productName": "Meu Servidor",
+  "version": "1.0.0",
+  "description": "Launcher de modpack para servidor de amigos",
+  "author": "Autores do projeto",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/nucleo.test.js",
+    "instalador": "electron-builder --win nsis --publish never"
+  },
+  "build": {
+    "appId": "local.launcher.modpack",
+    "directories": {
+      "output": "saida"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "pack",
+        "to": "pack",
+        "filter": [
+          "*.json",
+          "options.txt",
+          "proprios/*.jar"
+        ]
+      },
+      {
+        "from": "extras",
+        "to": "extras"
+      }
+    ],
+    "electronLanguages": [
+      "pt-BR",
+      "en-US"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Instalar-Launcher.exe",
+      "include": "build/instalador.nsh"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "license": "MIT"
+}

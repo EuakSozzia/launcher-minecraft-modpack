@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'">
+<title>Launcher</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="cena" aria-hidden="true"></canvas>
+<header>
+  <nav aria-label="Seções">
+    <button data-aba="inicio" aria-current="page">Início</button>
+    <button data-aba="novidades">Novidades</button>
+    <button data-aba="mods">Mods</button>
+    <button data-aba="skin">Skin</button>
+    <button data-aba="ajustes">Ajustes</button>
+  </nav>
+  <div class="janela"><button id="min" aria-label="Minimizar">–</button><button id="fechar" aria-label="Fechar">×</button></div>
+</header>
+
+<main id="inicio" class="aba">
+  <section class="servidor" aria-live="polite">
+    <p id="srv-estado"><i></i><span>Consultando o servidor…</span></p>
+    <ul id="srv-nomes"></ul>
+    <p id="vpn" hidden><i></i><span></span></p>
+    <button id="conectar" class="quieto" hidden>Conectar</button>
+  </section>
+  <section class="portao">
+    <h1></h1>
+    <div class="acoes">
+      <button id="jogar">Jogar</button>
+      <button id="reparar" class="quieto">Reparar</button>
+    </div>
+    <div id="andamento" hidden><div class="barra"><b></b></div></div>
+    <p id="recado" role="status"></p>
+  </section>
+</main>
+
+<main id="novidades" class="aba painel" hidden><h2>Novidades</h2><div id="lista-novidades"></div></main>
+
+<main id="mods" class="aba painel" hidden><h2>Mods</h2><p class="nota">O launcher instala e atualiza todos. Você não precisa baixar nada.</p><div id="lista-mods"></div></main>
+
+<main id="skin" class="aba painel" hidden>
+  <h2>Skin</h2>
+  <div class="vestiario">
+    <figure><canvas id="boneco" width="16" height="32"></canvas><figcaption id="dono"></figcaption></figure>
+    <div>
+      <ol><li>Baixe uma skin da internet.</li><li>Abra a pasta e salve a imagem nela.</li><li>Clique na skin que aparecer aqui.</li></ol>
+      <button id="abrir-pasta" class="forte">Abrir pasta de skins</button>
+      <p class="nota">Dentro do jogo, aperte O para trocar de skin e vestir roupas.</p>
+      <p id="skin-recado" role="status"></p>
+    </div>
+  </div>
+  <div id="lista-skins"></div>
+</main>
+
+<main id="ajustes" class="aba painel" hidden>
+  <h2>Ajustes</h2>
+  <form id="form">
+    <label>Seu nick <small>Use o mesmo do TLauncher.</small><input id="nick" maxlength="16" autocomplete="off" spellcheck="false"></label>
+    <label>Endereço do servidor <small>Quem hospeda passa para você. No Radmin VPN ele começa com 26.</small><input id="servidor" autocomplete="off" spellcheck="false" placeholder="26.10.20.30"></label>
+    <button class="forte">Salvar</button><p id="ajuste-recado" role="status"></p>
+  </form>
+  <h3>Visual</h3><label class="marca"><input type="checkbox" id="shader"> Luz e sombras bonitas (shader)</label><p id="shader-recado" class="nota" role="status">Desligue se o jogo ficar lento. Dentro do jogo, a tecla é F8.</p>
+  <h3>Radmin VPN</h3><p class="nota">Liga o seu computador ao de quem hospeda. O launcher instala e entra na rede do servidor sozinho.</p><button id="radmin"></button><p id="radmin-recado" role="status"></p>
+  <h3>TLauncher</h3><p id="tl" class="nota"></p><button id="achar-tl">Escolher outro arquivo</button>
+</main>
+
+<dialog id="falta"><h2></h2><p></p><div class="acoes"><button class="forte"></button><button class="quieto" value="x">Fechar</button></div></dialog>
+<script src="cena.js"></script><script src="app.js"></script>
+</body>
+</html>

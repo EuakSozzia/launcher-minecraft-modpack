@@ -1,0 +1,5 @@
+{
+ "mods": ["jei", "jade", "xaeros-minimap", "simple-voice-chat", "embeddium", "modernfix", "ferrite-core", "oculus"],
+ "resourcepacks": [],
+ "shaderpacks": ["makeup-ultra-fast-shaders"]
+}

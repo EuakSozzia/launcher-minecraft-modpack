@@ -1,0 +1,13 @@
+{
+ "versao": 1,
+ "teclas": {
+  "iris.keybind.toggleShaders": "key.keyboard.f8",
+  "iris.keybind.shaderPackSelection": "key.keyboard.f9"
+ },
+ "shader": {
+  "arquivo": "MakeUp-UltraFast-9.6b.zip",
+  "opcoes": { "AO": "0", "VOL_LIGHT": "0", "CLOUD_REFLECTION": "false", "MOTION_BLUR": "false", "DOF": "false" }
+ },
+ "texturas": [],
+ "trocas": {}
+}
