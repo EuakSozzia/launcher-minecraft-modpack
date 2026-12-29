@@ -622,7 +622,7 @@
           "url": "https://libraries.minecraft.net/com/mojang/authlib/4.0.43/authlib-4.0.43.jar"
         }
       },
-      "name": "com.mojang:authlib:4.0.43"
+      "name": "mojang:authlib:4.0.43"
     },
     {
       "downloads": {
@@ -677,7 +677,7 @@
           "url": "https://libraries.minecraft.net/com/mojang/patchy/2.2.10/patchy-2.2.10.jar"
         }
       },
-      "name": "com.mojang:patchy:2.2.10"
+      "name": "mojang:patchy:2.2.10"
     },
     {
       "downloads": {

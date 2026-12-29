@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Launcher de modpack para servidor de amigos",
   "author": "Autores do projeto",
-  "main": "src/main.js",
+  "main": "src/inicio.js",
   "private": true,
   "scripts": {
     "start": "electron .",
@@ -27,7 +27,8 @@
         "filter": [
           "*.json",
           "options.txt",
-          "proprios/*.jar"
+          "proprios/*.jar",
+          "shaders/*.jpg"
         ]
       },
       {
@@ -54,5 +55,6 @@
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0"
   },
+  "base": 1,
   "license": "MIT"
 }

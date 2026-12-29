@@ -1,7 +1,7 @@
 // Abre o launcher real numa pasta de teste, usa as abas e salva fotos. Uso: electron test/visual.js <pasta>
 const { app, BrowserWindow, nativeImage } = require('electron'), fs = require('node:fs'), path = require('node:path'), net = require('node:net');
 const base = process.argv.at(-1), mc = path.join(base, 'mc'), fotos = path.join(base, 'fotos'); fs.rmSync(mc, { recursive: true, force: true }); fs.rmSync(path.join(base, 'dados'), { recursive: true, force: true });
-process.env.REINO_MC_DIR = mc; process.env.REINO_DADOS = path.join(base, 'dados'); process.env.REINO_SEM_ABRIR = '1';
+process.env.REINO_MC_DIR = mc; process.env.REINO_DADOS = path.join(base, 'dados'); process.env.REINO_SEM_ABRIR = '1'; process.env.REINO_EXTRAS = path.join(base, 'sem-extras');
 const { LAUNCHER } = require('../src/nucleo'); fs.mkdirSync(fotos, { recursive: true });
 const perfil = path.join(mc, 'versions', LAUNCHER.perfil), mods = path.join(perfil, 'mods'); fs.mkdirSync(mods, { recursive: true }); fs.mkdirSync(path.join(perfil, 'minhas-skins'));
 const pm = path.join(__dirname, '../pack/mods'); fs.readdirSync(pm).slice(3).forEach((f) => fs.copyFileSync(path.join(pm, f), path.join(mods, f)));
@@ -17,11 +17,17 @@ app.whenReady().then(async () => {
   const recado = async (s) => js(`document.querySelector('${s}').textContent`), clicar = (s) => js(`document.querySelector('${s}').click()`);
   const espera = async () => { for (let i = 0; i < 200; i++) { await dormir(150); if (!(await js(`document.querySelector('#jogar').disabled`))) return; } };
   try {
+    if (await js(`document.querySelector('#escolha').open`)) {
+      await dormir(500); await foto('escolha'); w.setSize(900, 600); await dormir(400); await foto('escolha-pequena'); w.setSize(1120, 700);
+      await js(`document.querySelector('#escolha').dispatchEvent(new Event('cancel',{cancelable:true}))`); console.log('esc nao fecha a escolha:', await js(`document.querySelector('#escolha').open`));
+      await clicar('#escolha .niveis button:nth-child(1)'); await dormir(500); console.log('shader escolhido:', JSON.parse(fs.readFileSync(path.join(base, 'dados', 'config.json'), 'utf8')).shader, '| fechou:', !(await js(`document.querySelector('#escolha').open`)));
+      await clicar('[data-aba=ajustes]'); await clicar('#niveis button:nth-child(2)'); await dormir(500); console.log('ajustes:', await recado('#shader-recado'), '| em uso:', await recado('#niveis .uso strong')); await clicar('[data-aba=inicio]');
+    }
     await clicar('#jogar'); await dormir(700); console.log('sem forge:', await recado('#falta h2')); await foto('forge'); await clicar('#falta .quieto');
-    const f = path.join(mc, 'libraries/net/minecraftforge/forge/1.20.1-47.4.10'); fs.mkdirSync(f, { recursive: true }); fs.writeFileSync(path.join(f, 'forge-1.20.1-47.4.10-client.jar'), '');
+    for (const a of require('../src/nucleo.js').FORGE_GERADOS) { fs.mkdirSync(path.dirname(path.join(mc, a)), { recursive: true }); fs.writeFileSync(path.join(mc, a), ''); }
     await clicar('[data-aba=ajustes]'); await js(`document.querySelector('#servidor').value='errado aqui';document.querySelector('#form').requestSubmit()`); await dormir(300); console.log('ajuste ruim:', await recado('#ajuste-recado'));
     await js(`document.querySelector('#servidor').value='127.0.0.1:25597';document.querySelector('#form').requestSubmit()`); await dormir(500); console.log('ajuste:', await recado('#ajuste-recado')); await foto('ajustes');
-    await clicar('[data-aba=inicio]'); await clicar('#jogar'); await espera(); console.log('jogar:', await recado('#recado'), '|', await recado('#srv-estado span')); await foto('inicio');
+    await clicar('[data-aba=inicio]'); await clicar('#jogar'); await espera(); console.log('jogar:', await js(`document.querySelector('#falta').open`) ? 'ABRIU AVISO' : 'ok', await recado('#recado'), '|', await recado('#srv-estado span')); await foto('inicio');
     console.log('mods:', fs.readdirSync(mods).length, '| tlauncher:', fs.readFileSync(path.join(mc, 'tlauncher.properties'), 'utf8').trim(), '| servers.dat:', fs.existsSync(path.join(perfil, 'servers.dat')));
     fs.rmSync(path.join(mods, fs.readdirSync(mods).find((x) => x.startsWith('jei')))); await clicar('#reparar'); await espera(); console.log('reparar:', await recado('#recado'));
     if (LAUNCHER.arquivoSkin) {

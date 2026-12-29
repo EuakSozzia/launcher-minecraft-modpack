@@ -28,6 +28,7 @@
   </section>
   <section class="portao">
     <h1></h1>
+    <p id="novo" hidden><span></span><button id="atualizar" class="forte">Atualizar</button></p>
     <div class="acoes">
       <button id="jogar">Jogar</button>
       <button id="reparar" class="quieto">Reparar</button>
@@ -62,12 +63,20 @@
     <label>Endereço do servidor <small>Quem hospeda passa para você. No Radmin VPN ele começa com 26.</small><input id="servidor" autocomplete="off" spellcheck="false" placeholder="26.10.20.30"></label>
     <button class="forte">Salvar</button><p id="ajuste-recado" role="status"></p>
   </form>
-  <h3>Visual</h3><label class="marca"><input type="checkbox" id="shader"> Luz e sombras bonitas (shader)</label><p id="shader-recado" class="nota" role="status">Desligue se o jogo ficar lento. Dentro do jogo, a tecla é F8.</p>
+  <h3>Shader</h3><div id="niveis" class="niveis"></div><label class="marca"><input type="checkbox" id="shader"> Luz e sombras bonitas (shader)</label><p id="shader-recado" class="nota" role="status">Desligue se o jogo ficar lento. Dentro do jogo, a tecla é F8.</p>
   <h3>Radmin VPN</h3><p class="nota">Liga o seu computador ao de quem hospeda. O launcher instala e entra na rede do servidor sozinho.</p><button id="radmin"></button><p id="radmin-recado" role="status"></p>
+  <h3 id="versao"></h3><button id="procurar" class="quieto">Procurar atualização</button><p id="versao-recado" role="status"></p>
   <h3>TLauncher</h3><p id="tl" class="nota"></p><button id="achar-tl">Escolher outro arquivo</button>
+  <h3>Desinstalar</h3><p class="nota">Tira do computador tudo que este launcher colocou. Você confere a lista antes.</p><button id="desinstalar" class="quieto">Desinstalar tudo</button>
 </main>
 
 <dialog id="falta"><h2></h2><p></p><div class="acoes"><button class="forte"></button><button class="quieto" value="x">Fechar</button></div></dialog>
+<dialog id="sair" aria-labelledby="sair-t"><h2 id="sair-t">Desinstalar tudo</h2>
+  <p id="sair-texto"></p><ul id="sair-lista"></ul>
+  <label class="marca" id="sair-mc"><input type="checkbox"><span>Apagar também o Minecraft e o TLauncher inteiros<small></small></span></label>
+  <label class="marca" id="sair-radmin"><input type="checkbox"><span>Desinstalar também o Radmin VPN<small>Marque se você só usa ele aqui. O Windows vai pedir permissão.</small></span></label>
+  <p id="sair-recado" role="status"></p><div class="acoes"><button class="quieto">Cancelar</button><button class="perigo">Apagar tudo</button></div></dialog>
+<dialog id="escolha" tabindex="-1" aria-labelledby="escolha-t"><h2 id="escolha-t">Escolha o seu shader</h2><p>É a luz e as sombras do jogo. Dá para trocar depois, em Ajustes.</p><div class="niveis"></div><p id="escolha-recado" role="status"></p></dialog>
 <script src="cena.js"></script><script src="app.js"></script>
 </body>
 </html>

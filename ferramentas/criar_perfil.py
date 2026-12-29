@@ -16,6 +16,9 @@ def chave(l):
     p = l['name'].split(':'); return (p[0], p[1], p[3] if len(p) > 3 else '')
 novas = {chave(l) for l in forge['libraries']}
 v['libraries'] = forge['libraries'] + [l for l in v['libraries'] if chave(l) not in novas]
+# Pelo nome, o TLauncher troca estas duas por versoes dele, que ficam num site fora do ar. Os arquivos sao os originais da Mojang.
+for l in v['libraries']:
+    if l['name'].startswith(('com.mojang:authlib:', 'com.mojang:patchy:')): l['name'] = l['name'].replace('com.mojang:', 'mojang:')
 v['mainClass'] = forge['mainClass']
 for k in ('game', 'jvm'): v['arguments'][k] += forge['arguments'].get(k, [])
 g = v['arguments']['game']; i = g.index('${game_directory}')

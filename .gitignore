@@ -11,3 +11,9 @@ pack/shaderpacks/
 mod-*/classes/
 # tem a senha da rede: nunca suba
 pack/rede.json
+# programas de terceiros: cada um poe os seus
+extras/*
+!extras/LEIA-ME.txt
+
+# chave que assina as atualizacoes: nunca suba nem perca
+segredos/
